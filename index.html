@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhiram &amp; Lekshmi — Wedding Reception</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+  <!-- Ambient Background Field -->
+  <div class="ambient-field" aria-hidden="true"></div>
+
+  <!-- Invitation Cover Overlay -->
+  <div id="invitationCover" class="invitation-cover" role="dialog" aria-modal="true" aria-label="Wedding Invitation Cover">
+    <div class="cover-card">
+      <div class="cover-visual">
+        <div class="cover-text-overlay">
+          <p class="cover-eyebrow">Together with their families</p>
+          <h2 class="cover-names">Abhiram <span class="amp">&amp;</span> Lekshmi</h2>
+          <p class="cover-invite">cordially invite you to celebrate their wedding reception</p>
+          <p class="cover-date">Wednesday, 20th January 2027</p>
+        </div>
+      </div>
+      <div class="cover-action">
+        <button id="btnOpenInvitation" class="btn-open-invitation" type="button">
+          <i class="fa-regular fa-envelope-open" aria-hidden="true"></i>
+          <span>Open Invitation</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background Audio & Toggle -->
+  <audio id="bgAudio" loop preload="auto">
+    <source src="assets/neelashalabam.mp3" type="audio/mpeg" />
+  </audio>
+  <button id="audioToggle" class="audio-toggle" type="button" aria-label="Toggle background music" title="Toggle Music">
+    <i class="fa-solid fa-music" aria-hidden="true"></i>
+  </button>
+
+  <!-- 1. Hero Section -->
+  <header id="hero" class="hero">
+    <div class="hero-content">
+      <p class="eyebrow" data-hero-reveal>Together with their families</p>
+      <h1 class="couple-names" data-hero-reveal>
+        <span>Abhiram</span>
+        <span class="amp">&amp;</span>
+        <span>Lekshmi</span>
+      </h1>
+      <p class="hero-invite" data-hero-reveal>cordially invite you to celebrate their wedding reception</p>
+      <p class="hero-date" data-hero-reveal>Wednesday, 20th January 2027</p>
+    </div>
+  </header>
+
+  <!-- 2. The Parivar / Family Section -->
+  <section id="parivar" class="parivar-section">
+    <img src="assets/flower-divider.png" alt="" class="page-divider" aria-hidden="true" />
+    <div class="section-inner">
+      <div class="section-header" data-reveal>
+        <p class="section-eyebrow">The Parivar</p>
+        <h2 class="section-title">With the Blessings Of</h2>
+      </div>
+
+      <div class="parivar-grid" data-reveal-stagger>
+        <article class="parivar-card groom-card">
+          <p class="parivar-kicker">The Groom</p>
+          <h3 class="parivar-name">Abhiram</h3>
+          <p class="parivar-relation">
+            Beloved son of<br />
+            <strong>Manikandan &amp; Jaseetha (Ambika)</strong>
+          </p>
+        </article>
+
+        <div class="parivar-divider" aria-hidden="true">
+          <svg viewBox="0 0 40 200" width="40" height="200">
+            <line x1="20" y1="0" x2="20" y2="200" stroke="#d4af37" stroke-width="1" stroke-opacity="0.7" />
+            <circle cx="20" cy="100" r="5" fill="#d4af37" />
+          </svg>
+        </div>
+
+        <article class="parivar-card bride-card">
+          <p class="parivar-kicker">The Bride</p>
+          <h3 class="parivar-name">Lekshmi</h3>
+          <p class="parivar-relation">
+            Daughter of<br />
+            <strong>Biju &amp; Suja</strong>
+          </p>
+          <p class="parivar-address">Kuzhimakkal House</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Countdown Section -->
+  <section id="countdown" class="countdown-section">
+    <img src="assets/flower-divider.png" alt="" class="page-divider" aria-hidden="true" />
+    <div class="section-inner">
+      <div class="section-header" data-reveal>
+        <p class="section-eyebrow">Save the Date</p>
+        <h2 class="section-title">Counting Down to the Celebration</h2>
+        <p class="countdown-sub">20th January 2027 &middot; 4:00 PM IST</p>
+      </div>
+
+      <div class="countdown-grid" data-reveal-stagger>
+        <div class="countdown-box">
+          <span id="cd-days" class="cd-value">00</span>
+          <span class="cd-label">Days</span>
+        </div>
+        <div class="countdown-box">
+          <span id="cd-hours" class="cd-value">00</span>
+          <span class="cd-label">Hours</span>
+        </div>
+        <div class="countdown-box">
+          <span id="cd-mins" class="cd-value">00</span>
+          <span class="cd-label">Mins</span>
+        </div>
+        <div class="countdown-box">
+          <span id="cd-secs" class="cd-value">00</span>
+          <span class="cd-label">Secs</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Events Section -->
+  <section id="events" class="events-section">
+    <img src="assets/flower-divider.png" alt="" class="page-divider" aria-hidden="true" />
+    <div class="section-inner">
+      <div class="section-header" data-reveal>
+        <p class="section-eyebrow">Vivah Utsav</p>
+        <h2 class="section-title">Join Us In Celebration</h2>
+      </div>
+
+      <div class="events-grid single-event" data-reveal-stagger>
+        <article class="event-card">
+          <div class="event-icon" aria-hidden="true">
+            <i class="fa-solid fa-champagne-glasses"></i>
+          </div>
+          <p class="event-kicker">Grand Celebration</p>
+          <h3 class="event-title">Wedding Reception</h3>
+          <p class="event-date">Wednesday, 20th January 2027</p>
+          <p class="event-time">4:00 PM &ndash; 8:00 PM</p>
+          <p class="event-venue">
+            Karuna Classic Auditorium<br />
+            Tirur
+          </p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&amp;query=Karuna+Classic+Auditorium+Tirur"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-map"
+          >
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            <span>Open Google Maps</span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Footer / Ashirwad -->
+  <footer id="ashirwad" class="ashirwad">
+    <div class="footer-inner" data-reveal>
+      <div class="footer-motif" aria-hidden="true">✿</div>
+      <p class="footer-thanks">With Gratitude</p>
+      <p class="footer-message">
+        We cordially invite you to be part of our journey and seek your presence and blessings for our new beginning.
+      </p>
+      <p class="footer-couple">Abhiram &amp; Lekshmi</p>
+      <p class="footer-contact">
+        Manikandan &amp; Jaseetha (Ambika) &middot; Biju &amp; Suja
+      </p>
+    </div>
+  </footer>
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
