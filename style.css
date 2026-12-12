@@ -99,31 +99,34 @@ body.locked {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: 26% 24px 20px;
+  padding: 25% 28px 20px;
   text-align: center;
 }
 
 .cover-text-overlay {
-  max-width: 290px;
+  max-width: 265px;
+  margin: 0 auto;
 }
 
 .cover-eyebrow {
   font-family: var(--font-body);
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   font-weight: 500;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.24em;
+  line-height: 1.55;
   text-transform: uppercase;
   color: var(--maroon-soft);
-  margin-bottom: 10px;
+  max-width: 185px;
+  margin: 0 auto 10px;
 }
 
 .cover-names {
   font-family: var(--font-display);
-  font-size: clamp(1.55rem, 5vw, 2.05rem);
+  font-size: 1.85rem;
   font-weight: 500;
   color: var(--maroon);
   letter-spacing: 0.04em;
-  line-height: 1.2;
+  line-height: 1.15;
   margin-bottom: 10px;
 }
 
@@ -132,22 +135,24 @@ body.locked {
   font-style: italic;
   font-weight: 400;
   color: var(--gold);
-  padding: 0 4px;
+  padding: 0 3px;
 }
 
 .cover-invite {
   font-family: var(--font-verse);
   font-style: italic;
-  font-size: 0.96rem;
+  font-size: 0.94rem;
+  line-height: 1.35;
   color: var(--maroon-soft);
-  margin-bottom: 8px;
+  max-width: 240px;
+  margin: 0 auto 9px;
 }
 
 .cover-date {
   font-family: var(--font-display);
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   color: var(--maroon);
   text-transform: uppercase;
 }
@@ -297,11 +302,12 @@ section {
 .hero {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 24px 36px;
   text-align: center;
   background-image: url('assets/mobile-custom.jpg');
   background-size: cover;
@@ -311,6 +317,7 @@ section {
 
 @media (min-width: 768px) {
   .hero {
+    padding: 24px;
     background-image: url('assets/landscap-custom.jpg');
     background-position: center bottom;
   }
@@ -319,39 +326,41 @@ section {
 .hero-content {
   position: relative;
   z-index: 2;
-  max-width: 640px;
-  transform: translateY(-90px);
-}
-
-@media (min-width: 768px) {
-  .hero-content {
-    transform: translateY(-150px);
-  }
+  width: 100%;
+  max-width: 310px;
+  transform: translateY(-9vh);
 }
 
 .eyebrow {
   font-family: var(--font-body);
-  font-size: clamp(0.66rem, 1.4vw, 0.8rem);
+  font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.24em;
+  line-height: 1.55;
   text-transform: uppercase;
   color: var(--maroon-soft);
-  margin-bottom: 12px;
+  max-width: 205px;
+  margin: 0 auto 14px;
 }
 
 .couple-names {
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 5.5vw, 3.8rem);
+  font-size: clamp(2.1rem, 8.8vw, 2.75rem);
   font-weight: 500;
   color: var(--maroon);
   letter-spacing: 0.04em;
-  line-height: 1.15;
-  margin-bottom: 12px;
+  line-height: 1.12;
+  margin-bottom: 14px;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: center;
-  gap: 0.25em;
+  column-gap: 0.22em;
+  row-gap: 0.04em;
+}
+
+.couple-names > span:last-child {
+  flex-basis: 100%;
 }
 
 .couple-names .amp {
@@ -365,18 +374,56 @@ section {
 .hero-invite {
   font-family: var(--font-verse);
   font-style: italic;
-  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+  font-size: 1.06rem;
+  line-height: 1.38;
   color: var(--maroon-soft);
-  margin-bottom: 10px;
+  max-width: 280px;
+  margin: 0 auto 10px;
 }
 
 .hero-date {
   font-family: var(--font-display);
-  font-size: clamp(0.88rem, 1.8vw, 1.12rem);
+  font-size: 0.86rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--maroon);
+}
+
+@media (min-width: 768px) {
+  .hero-content {
+    max-width: 960px;
+    transform: translateY(-16vh);
+  }
+
+  .eyebrow {
+    max-width: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.3em;
+    margin-bottom: 14px;
+  }
+
+  .couple-names {
+    flex-wrap: nowrap;
+    font-size: clamp(2.6rem, 5.2vw, 4.35rem);
+    column-gap: 0.28em;
+    margin-bottom: 16px;
+  }
+
+  .couple-names > span:last-child {
+    flex-basis: auto;
+  }
+
+  .hero-invite {
+    max-width: none;
+    font-size: clamp(1.18rem, 1.9vw, 1.48rem);
+    margin-bottom: 12px;
+  }
+
+  .hero-date {
+    font-size: clamp(0.95rem, 1.5vw, 1.18rem);
+    letter-spacing: 0.1em;
+  }
 }
 
 /* =========================================================
