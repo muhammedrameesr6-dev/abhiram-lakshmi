@@ -63,9 +63,9 @@ body.locked {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(38, 4, 10, 0.58);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(255, 250, 240, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   transition: opacity 0.8s ease, visibility 0.8s ease;
 }
 
@@ -77,20 +77,18 @@ body.locked {
 
 .cover-card {
   width: 100%;
-  max-width: 420px;
+  max-width: 340px;
   background: var(--ivory);
   border-radius: 16px;
-  border: 1px solid rgba(184, 134, 11, 0.35);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(184, 134, 11, 0.3);
+  box-shadow: 0 22px 54px rgba(58, 3, 12, 0.22);
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
 }
 
 .cover-visual {
   position: relative;
   width: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 5.1;
   background-image: url('assets/mobile-custom.jpg');
   background-size: cover;
   background-position: center bottom;
@@ -99,99 +97,158 @@ body.locked {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: 25% 28px 20px;
+  padding: 24% 26px 22px;
   text-align: center;
 }
 
 .cover-text-overlay {
-  max-width: 265px;
+  max-width: 245px;
   margin: 0 auto;
 }
 
 .cover-eyebrow {
   font-family: var(--font-body);
-  font-size: 0.62rem;
+  font-size: 0.58rem;
   font-weight: 500;
   letter-spacing: 0.24em;
-  line-height: 1.55;
+  line-height: 1.5;
   text-transform: uppercase;
   color: var(--maroon-soft);
-  max-width: 185px;
+  max-width: 175px;
   margin: 0 auto 10px;
 }
 
 .cover-names {
   font-family: var(--font-display);
-  font-size: 1.85rem;
+  font-size: 1.72rem;
   font-weight: 500;
   color: var(--maroon);
   letter-spacing: 0.04em;
-  line-height: 1.15;
+  line-height: 1.12;
   margin-bottom: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: 0.2em;
+  row-gap: 0.04em;
+}
+
+.cover-names > span:last-child {
+  flex-basis: 100%;
 }
 
 .cover-names .amp {
   font-family: var(--font-verse);
   font-style: italic;
   font-weight: 400;
+  font-size: 0.85em;
   color: var(--gold);
-  padding: 0 3px;
 }
 
 .cover-invite {
   font-family: var(--font-verse);
   font-style: italic;
-  font-size: 0.94rem;
-  line-height: 1.35;
+  font-size: 0.88rem;
+  line-height: 1.32;
   color: var(--maroon-soft);
-  max-width: 240px;
-  margin: 0 auto 9px;
+  max-width: 225px;
+  margin: 0 auto 8px;
 }
 
 .cover-date {
   font-family: var(--font-display);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   color: var(--maroon);
   text-transform: uppercase;
 }
 
-.cover-action {
-  padding: 18px 24px 22px;
-  background: var(--ivory);
-  border-top: 1px solid var(--gold-pale);
-  display: flex;
-  justify-content: center;
-}
-
 .btn-open-invitation {
+  margin-top: 14px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 13px 30px;
-  border-radius: 30px;
-  border: 1px solid var(--gold);
-  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  gap: 8px;
+  padding: 11px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(184, 134, 11, 0.5);
+  background: linear-gradient(135deg, #d8b53e, #b88b16);
   color: var(--maroon-deep);
   font-family: var(--font-body);
-  font-size: 0.78rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
+  white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(184, 134, 11, 0.28);
+  box-shadow: 0 8px 20px rgba(92, 6, 18, 0.22);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .btn-open-invitation:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(184, 134, 11, 0.38);
+  box-shadow: 0 12px 26px rgba(92, 6, 18, 0.28);
 }
 
 .btn-open-invitation:active {
   transform: translateY(0);
+}
+
+@media (min-width: 768px) {
+  .cover-card {
+    max-width: 420px;
+  }
+
+  .cover-visual {
+    aspect-ratio: 4 / 4.9;
+    padding: 23% 34px 24px;
+  }
+
+  .cover-text-overlay {
+    max-width: 290px;
+  }
+
+  .cover-eyebrow {
+    font-size: 0.64rem;
+    max-width: 195px;
+    margin-bottom: 12px;
+  }
+
+  .cover-names {
+    font-size: 2.18rem;
+    margin-bottom: 12px;
+  }
+
+  .cover-invite {
+    font-size: 1rem;
+    max-width: 265px;
+    margin-bottom: 10px;
+  }
+
+  .cover-date {
+    font-size: 0.84rem;
+  }
+
+  .btn-open-invitation {
+    position: absolute;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    margin-top: 0;
+    padding: 13px 30px;
+    font-size: 0.74rem;
+    letter-spacing: 0.18em;
+  }
+
+  .btn-open-invitation:hover {
+    transform: translate(-50%, -2px);
+  }
+
+  .btn-open-invitation:active {
+    transform: translate(-50%, 0);
+  }
 }
 
 /* =========================================================
