@@ -97,7 +97,7 @@ body.locked {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: 24% 26px 22px;
+  padding: 23% 26px 22px;
   text-align: center;
 }
 
@@ -166,7 +166,10 @@ body.locked {
 }
 
 .btn-open-invitation {
-  margin-top: 14px;
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -188,12 +191,12 @@ body.locked {
 }
 
 .btn-open-invitation:hover {
-  transform: translateY(-2px);
+  transform: translate(-50%, -2px);
   box-shadow: 0 12px 26px rgba(92, 6, 18, 0.28);
 }
 
 .btn-open-invitation:active {
-  transform: translateY(0);
+  transform: translate(-50%, 0);
 }
 
 @media (min-width: 768px) {
