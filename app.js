@@ -2,22 +2,21 @@
   const TARGET_DATE = new Date('2027-01-20T16:00:00+05:30').getTime();
   const YT_VIDEO_ID = 'Uo4mt9pQIFM';
   const TARGET_VOLUME = 70;
-  const FADE_STEP = 5;
   const FADE_INTERVAL_MS = 80;
 
   const cover = document.getElementById('invitationCover');
   const openBtn = document.getElementById('btnOpenInvitation');
-  const audioToggle = document.getElementById('audioToggle');
-  const audioIcon = audioToggle ? audioToggle.querySelector('i') : null;
+  const fallbackAudio = document.getElementById('bgAudio');
 
   let fadeTimer = null;
-  let isPlaying = false;
   let ytPlayer = null;
   let ytReady = false;
-  let pendingPlay = false;
+  let useFallback = false;
+  let pendingPlay = true;
+  let audioStarted = false;
 
   // =========================================================
-  // YouTube IFrame Player & Fade Controls
+  // Continuous Autoplay Audio (YouTube primary, MP3 fallback)
   // =========================================================
   function clearFade() {
     if (fadeTimer) {
@@ -26,82 +25,83 @@
     }
   }
 
-  function updateAudioUI(playing) {
-    isPlaying = playing;
-    if (!audioToggle || !audioIcon) return;
-
-    audioToggle.classList.toggle('playing', playing);
-    audioIcon.classList.toggle('fa-pause', playing);
-    audioIcon.classList.toggle('fa-music', !playing);
+  function startFallback() {
+    if (!fallbackAudio) return;
+    useFallback = true;
+    clearFade();
+    fallbackAudio.loop = true;
+    fallbackAudio.volume = 0;
+    const playPromise = fallbackAudio.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => {
+          audioStarted = true;
+          let vol = 0;
+          fadeTimer = setInterval(() => {
+            vol = Math.min(0.65, vol + 0.05);
+            fallbackAudio.volume = vol;
+            if (vol >= 0.65) clearFade();
+          }, FADE_INTERVAL_MS);
+        })
+        .catch(() => {
+          audioStarted = false;
+        });
+    }
   }
 
-  function fadeInAudio() {
+  function ensurePlaying() {
+    if (useFallback) {
+      if (fallbackAudio && fallbackAudio.paused) {
+        startFallback();
+      }
+      return;
+    }
+
     if (!ytPlayer || !ytReady) {
       pendingPlay = true;
+      setTimeout(() => {
+        if (!audioStarted && !ytReady) {
+          pendingPlay = false;
+          startFallback();
+        }
+      }, 2500);
       return;
     }
+
     pendingPlay = false;
-    clearFade();
     try {
       ytPlayer.unMute();
-      ytPlayer.setVolume(0);
+      ytPlayer.setVolume(TARGET_VOLUME);
       ytPlayer.playVideo();
-      let vol = 0;
-      fadeTimer = setInterval(() => {
-        vol = Math.min(TARGET_VOLUME, vol + FADE_STEP);
-        try {
-          ytPlayer.setVolume(vol);
-        } catch (e) {
-          clearFade();
-        }
-        if (vol >= TARGET_VOLUME) {
-          clearFade();
-        }
-      }, FADE_INTERVAL_MS);
-    } catch (e) {
-      updateAudioUI(false);
-    }
-  }
 
-  function fadeOutAudio() {
-    pendingPlay = false;
-    if (!ytPlayer || !ytReady) {
-      updateAudioUI(false);
-      return;
-    }
-    clearFade();
-    let vol = TARGET_VOLUME;
-    try {
-      vol = typeof ytPlayer.getVolume === 'function' ? ytPlayer.getVolume() : TARGET_VOLUME;
-    } catch (e) {
-      vol = TARGET_VOLUME;
-    }
-    fadeTimer = setInterval(() => {
-      vol = Math.max(0, vol - FADE_STEP);
-      try {
-        ytPlayer.setVolume(vol);
-      } catch (e) {
-        clearFade();
-        return;
-      }
-      if (vol <= 0) {
+      // If YouTube doesn't start playing shortly (embed/autoplay blocked), fall back to local MP3
+      setTimeout(() => {
+        if (useFallback) return;
         try {
-          ytPlayer.pauseVideo();
-        } catch (e) {}
-        updateAudioUI(false);
-        clearFade();
-      }
-    }, FADE_INTERVAL_MS);
+          const state = ytPlayer.getPlayerState();
+          if (
+            state !== window.YT.PlayerState.PLAYING &&
+            state !== window.YT.PlayerState.BUFFERING
+          ) {
+            startFallback();
+          }
+        } catch (e) {
+          startFallback();
+        }
+      }, 1800);
+    } catch (e) {
+      startFallback();
+    }
   }
 
   function initYouTubePlayer() {
     if (!window.YT || !window.YT.Player || ytPlayer) return;
     ytPlayer = new window.YT.Player('ytPlayer', {
-      height: '1',
-      width: '1',
+      height: '113',
+      width: '200',
       videoId: YT_VIDEO_ID,
       playerVars: {
-        autoplay: 0,
+        autoplay: 1,
         controls: 0,
         disablekb: 1,
         fs: 0,
@@ -109,25 +109,29 @@
         modestbranding: 1,
         playsinline: 1,
         playlist: YT_VIDEO_ID,
+        origin: window.location.origin,
         rel: 0,
       },
       events: {
         onReady: () => {
           ytReady = true;
           if (pendingPlay) {
-            fadeInAudio();
+            ensurePlaying();
           }
         },
         onStateChange: (event) => {
-          if (!window.YT || !window.YT.PlayerState) return;
+          if (!window.YT || !window.YT.PlayerState || useFallback) return;
           if (event.data === window.YT.PlayerState.PLAYING) {
-            updateAudioUI(true);
-          } else if (
-            event.data === window.YT.PlayerState.PAUSED ||
-            event.data === window.YT.PlayerState.ENDED
-          ) {
-            updateAudioUI(false);
+            audioStarted = true;
+          } else if (event.data === window.YT.PlayerState.ENDED) {
+            try {
+              ytPlayer.playVideo();
+            } catch (e) {}
           }
+        },
+        onError: () => {
+          // Embedding blocked (e.g. error 101/150) — fall back to local MP3
+          startFallback();
         },
       },
     });
@@ -138,15 +142,21 @@
     initYouTubePlayer();
   }
 
-  if (audioToggle) {
-    audioToggle.addEventListener('click', () => {
-      if (isPlaying) {
-        fadeOutAudio();
-      } else {
-        fadeInAudio();
-      }
-    });
-  }
+  // Unlock continuous autoplay on first user interaction if browser blocks unmuted load autoplay
+  ['click', 'touchstart', 'pointerdown'].forEach((evt) => {
+    document.addEventListener(
+      evt,
+      () => {
+        if (!audioStarted) {
+          ensurePlaying();
+        }
+      },
+      { passive: true }
+    );
+  });
+
+  // Attempt autoplay on initial load as well
+  ensurePlaying();
 
   // =========================================================
   // Hero & Scroll Reveal Animations
@@ -242,7 +252,7 @@
     openBtn.addEventListener('click', () => {
       cover.classList.add('is-hidden');
       document.body.classList.remove('locked');
-      fadeInAudio();
+      ensurePlaying();
 
       setTimeout(() => {
         if (cover.parentNode) {

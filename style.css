@@ -255,55 +255,18 @@ body.locked {
 }
 
 /* =========================================================
-   Audio Toggle Button & Hidden YouTube Player
+   Hidden YouTube Player
    ========================================================= */
 .yt-player-hidden {
   position: fixed;
-  width: 1px;
-  height: 1px;
-  left: -9999px;
+  width: 200px;
+  height: 113px;
+  right: 0;
   bottom: 0;
-  opacity: 0;
+  opacity: 0.001;
   pointer-events: none;
+  z-index: -1;
   overflow: hidden;
-}
-
-.audio-toggle {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 900;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  background: var(--maroon);
-  color: var(--gold-light);
-  border: 1.5px solid var(--gold-light);
-  box-shadow: 0 8px 24px rgba(58, 3, 12, 0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.1rem;
-  cursor: pointer;
-  transition: transform 0.25s ease, background-color 0.25s ease;
-}
-
-.audio-toggle:hover {
-  transform: scale(1.06);
-  background: var(--maroon-deep);
-}
-
-.audio-toggle.playing i {
-  animation: spin 4s linear infinite;
-}
-
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 /* =========================================================

@@ -66,13 +66,13 @@
     </div>
   </div>
 
-  <!-- Background Audio (YouTube) & Toggle -->
+  <!-- Background Audio (YouTube + local MP3 fallback, continuous autoplay) -->
   <div id="ytPlayerContainer" class="yt-player-hidden" aria-hidden="true">
     <div id="ytPlayer"></div>
   </div>
-  <button id="audioToggle" class="audio-toggle" type="button" aria-label="Toggle background music" title="Toggle Music">
-    <i class="fa-solid fa-music" aria-hidden="true"></i>
-  </button>
+  <audio id="bgAudio" loop autoplay preload="auto">
+    <source src="assets/neelashalabam.mp3" type="audio/mpeg" />
+  </audio>
 
   <!-- 1. Hero Section -->
   <header id="hero" class="hero">
