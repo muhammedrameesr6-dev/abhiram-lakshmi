@@ -255,8 +255,19 @@ body.locked {
 }
 
 /* =========================================================
-   Audio Toggle Button
+   Audio Toggle Button & Hidden YouTube Player
    ========================================================= */
+.yt-player-hidden {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  left: -9999px;
+  bottom: 0;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
 .audio-toggle {
   position: fixed;
   bottom: 24px;

@@ -1,20 +1,23 @@
 (function () {
   const TARGET_DATE = new Date('2027-01-20T16:00:00+05:30').getTime();
-  const TARGET_VOLUME = 0.6;
-  const FADE_STEP = 0.05;
+  const YT_VIDEO_ID = 'Uo4mt9pQIFM';
+  const TARGET_VOLUME = 70;
+  const FADE_STEP = 5;
   const FADE_INTERVAL_MS = 80;
 
   const cover = document.getElementById('invitationCover');
   const openBtn = document.getElementById('btnOpenInvitation');
-  const audio = document.getElementById('bgAudio');
   const audioToggle = document.getElementById('audioToggle');
   const audioIcon = audioToggle ? audioToggle.querySelector('i') : null;
 
   let fadeTimer = null;
   let isPlaying = false;
+  let ytPlayer = null;
+  let ytReady = false;
+  let pendingPlay = false;
 
   // =========================================================
-  // Audio Fade Controls
+  // YouTube IFrame Player & Fade Controls
   // =========================================================
   function clearFade() {
     if (fadeTimer) {
@@ -33,43 +36,106 @@
   }
 
   function fadeInAudio() {
-    if (!audio) return;
+    if (!ytPlayer || !ytReady) {
+      pendingPlay = true;
+      return;
+    }
+    pendingPlay = false;
     clearFade();
-    audio.volume = 0;
-    const playPromise = audio.play();
-
-    if (playPromise && typeof playPromise.then === 'function') {
-      playPromise
-        .then(() => {
-          updateAudioUI(true);
-          fadeTimer = setInterval(() => {
-            if (audio.volume + FADE_STEP >= TARGET_VOLUME) {
-              audio.volume = TARGET_VOLUME;
-              clearFade();
-            } else {
-              audio.volume = Math.min(TARGET_VOLUME, audio.volume + FADE_STEP);
-            }
-          }, FADE_INTERVAL_MS);
-        })
-        .catch(() => {
-          updateAudioUI(false);
-        });
+    try {
+      ytPlayer.unMute();
+      ytPlayer.setVolume(0);
+      ytPlayer.playVideo();
+      let vol = 0;
+      fadeTimer = setInterval(() => {
+        vol = Math.min(TARGET_VOLUME, vol + FADE_STEP);
+        try {
+          ytPlayer.setVolume(vol);
+        } catch (e) {
+          clearFade();
+        }
+        if (vol >= TARGET_VOLUME) {
+          clearFade();
+        }
+      }, FADE_INTERVAL_MS);
+    } catch (e) {
+      updateAudioUI(false);
     }
   }
 
   function fadeOutAudio() {
-    if (!audio) return;
+    pendingPlay = false;
+    if (!ytPlayer || !ytReady) {
+      updateAudioUI(false);
+      return;
+    }
     clearFade();
+    let vol = TARGET_VOLUME;
+    try {
+      vol = typeof ytPlayer.getVolume === 'function' ? ytPlayer.getVolume() : TARGET_VOLUME;
+    } catch (e) {
+      vol = TARGET_VOLUME;
+    }
     fadeTimer = setInterval(() => {
-      if (audio.volume - FADE_STEP <= 0) {
-        audio.volume = 0;
-        audio.pause();
+      vol = Math.max(0, vol - FADE_STEP);
+      try {
+        ytPlayer.setVolume(vol);
+      } catch (e) {
+        clearFade();
+        return;
+      }
+      if (vol <= 0) {
+        try {
+          ytPlayer.pauseVideo();
+        } catch (e) {}
         updateAudioUI(false);
         clearFade();
-      } else {
-        audio.volume = Math.max(0, audio.volume - FADE_STEP);
       }
     }, FADE_INTERVAL_MS);
+  }
+
+  function initYouTubePlayer() {
+    if (!window.YT || !window.YT.Player || ytPlayer) return;
+    ytPlayer = new window.YT.Player('ytPlayer', {
+      height: '1',
+      width: '1',
+      videoId: YT_VIDEO_ID,
+      playerVars: {
+        autoplay: 0,
+        controls: 0,
+        disablekb: 1,
+        fs: 0,
+        loop: 1,
+        modestbranding: 1,
+        playsinline: 1,
+        playlist: YT_VIDEO_ID,
+        rel: 0,
+      },
+      events: {
+        onReady: () => {
+          ytReady = true;
+          if (pendingPlay) {
+            fadeInAudio();
+          }
+        },
+        onStateChange: (event) => {
+          if (!window.YT || !window.YT.PlayerState) return;
+          if (event.data === window.YT.PlayerState.PLAYING) {
+            updateAudioUI(true);
+          } else if (
+            event.data === window.YT.PlayerState.PAUSED ||
+            event.data === window.YT.PlayerState.ENDED
+          ) {
+            updateAudioUI(false);
+          }
+        },
+      },
+    });
+  }
+
+  window.onYouTubeIframeAPIReady = initYouTubePlayer;
+  if (window.YT && window.YT.Player) {
+    initYouTubePlayer();
   }
 
   if (audioToggle) {

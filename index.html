@@ -66,10 +66,10 @@
     </div>
   </div>
 
-  <!-- Background Audio & Toggle -->
-  <audio id="bgAudio" loop preload="auto">
-    <source src="assets/neelashalabam.mp3" type="audio/mpeg" />
-  </audio>
+  <!-- Background Audio (YouTube) & Toggle -->
+  <div id="ytPlayerContainer" class="yt-player-hidden" aria-hidden="true">
+    <div id="ytPlayer"></div>
+  </div>
   <button id="audioToggle" class="audio-toggle" type="button" aria-label="Toggle background music" title="Toggle Music">
     <i class="fa-solid fa-music" aria-hidden="true"></i>
   </button>
@@ -204,12 +204,14 @@
       </p>
       <p class="footer-couple">Abhiram &amp; Lekshmi</p>
       <p class="footer-contact">
-        Manikandan &amp; Jaseetha (Ambika) &middot; Biju &amp; Suja
+        Manikandan &amp; Jaseetha (Ambika) &middot; Biju &amp; Suja<br />
+        Arya &amp; Parvathy
       </p>
     </div>
   </footer>
 
-  <!-- GSAP & ScrollTrigger -->
+  <!-- YouTube IFrame API, GSAP & ScrollTrigger -->
+  <script src="https://www.youtube.com/iframe_api"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="app.js"></script>
