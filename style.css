@@ -255,21 +255,6 @@ body.locked {
 }
 
 /* =========================================================
-   Hidden YouTube Player
-   ========================================================= */
-.yt-player-hidden {
-  position: fixed;
-  width: 200px;
-  height: 113px;
-  right: 0;
-  bottom: 0;
-  opacity: 0.001;
-  pointer-events: none;
-  z-index: -1;
-  overflow: hidden;
-}
-
-/* =========================================================
    Shared Section Layout & Dividers
    ========================================================= */
 section {

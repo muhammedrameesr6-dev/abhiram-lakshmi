@@ -1,22 +1,18 @@
 (function () {
   const TARGET_DATE = new Date('2027-01-20T16:00:00+05:30').getTime();
-  const YT_VIDEO_ID = 'Uo4mt9pQIFM';
-  const TARGET_VOLUME = 70;
+  const TARGET_VOLUME = 0.65;
+  const FADE_STEP = 0.05;
   const FADE_INTERVAL_MS = 80;
 
   const cover = document.getElementById('invitationCover');
   const openBtn = document.getElementById('btnOpenInvitation');
-  const fallbackAudio = document.getElementById('bgAudio');
+  const audio = document.getElementById('bgAudio');
 
   let fadeTimer = null;
-  let ytPlayer = null;
-  let ytReady = false;
-  let useFallback = false;
-  let pendingPlay = true;
   let audioStarted = false;
 
   // =========================================================
-  // Continuous Autoplay Audio (YouTube primary, MP3 fallback)
+  // Continuous Autoplay Audio (neelashalabam.mp3)
   // =========================================================
   function clearFade() {
     if (fadeTimer) {
@@ -25,22 +21,21 @@
     }
   }
 
-  function startFallback() {
-    if (!fallbackAudio) return;
-    useFallback = true;
+  function ensurePlaying() {
+    if (!audio || (audioStarted && !audio.paused)) return;
     clearFade();
-    fallbackAudio.loop = true;
-    fallbackAudio.volume = 0;
-    const playPromise = fallbackAudio.play();
+    audio.loop = true;
+    audio.volume = 0;
+    const playPromise = audio.play();
     if (playPromise && typeof playPromise.then === 'function') {
       playPromise
         .then(() => {
           audioStarted = true;
           let vol = 0;
           fadeTimer = setInterval(() => {
-            vol = Math.min(0.65, vol + 0.05);
-            fallbackAudio.volume = vol;
-            if (vol >= 0.65) clearFade();
+            vol = Math.min(TARGET_VOLUME, vol + FADE_STEP);
+            audio.volume = vol;
+            if (vol >= TARGET_VOLUME) clearFade();
           }, FADE_INTERVAL_MS);
         })
         .catch(() => {
@@ -49,105 +44,12 @@
     }
   }
 
-  function ensurePlaying() {
-    if (useFallback) {
-      if (fallbackAudio && fallbackAudio.paused) {
-        startFallback();
-      }
-      return;
-    }
-
-    if (!ytPlayer || !ytReady) {
-      pendingPlay = true;
-      setTimeout(() => {
-        if (!audioStarted && !ytReady) {
-          pendingPlay = false;
-          startFallback();
-        }
-      }, 2500);
-      return;
-    }
-
-    pendingPlay = false;
-    try {
-      ytPlayer.unMute();
-      ytPlayer.setVolume(TARGET_VOLUME);
-      ytPlayer.playVideo();
-
-      // If YouTube doesn't start playing shortly (embed/autoplay blocked), fall back to local MP3
-      setTimeout(() => {
-        if (useFallback) return;
-        try {
-          const state = ytPlayer.getPlayerState();
-          if (
-            state !== window.YT.PlayerState.PLAYING &&
-            state !== window.YT.PlayerState.BUFFERING
-          ) {
-            startFallback();
-          }
-        } catch (e) {
-          startFallback();
-        }
-      }, 1800);
-    } catch (e) {
-      startFallback();
-    }
-  }
-
-  function initYouTubePlayer() {
-    if (!window.YT || !window.YT.Player || ytPlayer) return;
-    ytPlayer = new window.YT.Player('ytPlayer', {
-      height: '113',
-      width: '200',
-      videoId: YT_VIDEO_ID,
-      playerVars: {
-        autoplay: 1,
-        controls: 0,
-        disablekb: 1,
-        fs: 0,
-        loop: 1,
-        modestbranding: 1,
-        playsinline: 1,
-        playlist: YT_VIDEO_ID,
-        origin: window.location.origin,
-        rel: 0,
-      },
-      events: {
-        onReady: () => {
-          ytReady = true;
-          if (pendingPlay) {
-            ensurePlaying();
-          }
-        },
-        onStateChange: (event) => {
-          if (!window.YT || !window.YT.PlayerState || useFallback) return;
-          if (event.data === window.YT.PlayerState.PLAYING) {
-            audioStarted = true;
-          } else if (event.data === window.YT.PlayerState.ENDED) {
-            try {
-              ytPlayer.playVideo();
-            } catch (e) {}
-          }
-        },
-        onError: () => {
-          // Embedding blocked (e.g. error 101/150) — fall back to local MP3
-          startFallback();
-        },
-      },
-    });
-  }
-
-  window.onYouTubeIframeAPIReady = initYouTubePlayer;
-  if (window.YT && window.YT.Player) {
-    initYouTubePlayer();
-  }
-
-  // Unlock continuous autoplay on first user interaction if browser blocks unmuted load autoplay
+  // Unlock autoplay on first interaction if browser blocks unmuted load autoplay
   ['click', 'touchstart', 'pointerdown'].forEach((evt) => {
     document.addEventListener(
       evt,
       () => {
-        if (!audioStarted) {
+        if (!audioStarted || (audio && audio.paused)) {
           ensurePlaying();
         }
       },
@@ -155,7 +57,7 @@
     );
   });
 
-  // Attempt autoplay on initial load as well
+  // Attempt autoplay immediately on load
   ensurePlaying();
 
   // =========================================================

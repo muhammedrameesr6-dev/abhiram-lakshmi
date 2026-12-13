@@ -66,10 +66,7 @@
     </div>
   </div>
 
-  <!-- Background Audio (YouTube + local MP3 fallback, continuous autoplay) -->
-  <div id="ytPlayerContainer" class="yt-player-hidden" aria-hidden="true">
-    <div id="ytPlayer"></div>
-  </div>
+  <!-- Background Audio (continuous autoplay) -->
   <audio id="bgAudio" loop autoplay preload="auto">
     <source src="assets/neelashalabam.mp3" type="audio/mpeg" />
   </audio>
@@ -210,8 +207,7 @@
     </div>
   </footer>
 
-  <!-- YouTube IFrame API, GSAP & ScrollTrigger -->
-  <script src="https://www.youtube.com/iframe_api"></script>
+  <!-- GSAP & ScrollTrigger -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="app.js"></script>
